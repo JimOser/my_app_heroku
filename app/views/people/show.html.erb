@@ -1,2 +1,48 @@
-<h1>People#show</h1>
-<p>Find me in app/views/people/show.html.erb</p>
+
+<h1><%= @person.name %></h1>
+
+<p><%= @person.bio %></p>
+
+<h2>Roles</h2>
+<ul>
+  <% @person.roles.each do |role| %>
+    <li><%= role.name.capitalize %></li>
+  <% end %>
+</ul>
+
+<h2>Books</h2>
+<% if @person.authored_books.any? %>
+  <ul>
+    <% @person.authored_books.each do |book| %>
+      <li><%= link_to book.title, book %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No books.</p>
+<% end %>
+
+<% if @person.hosted_podcasts.any? %>
+  <h2>Podcasts</h2>
+  <ul>
+    <% @person.hosted_podcasts.each do |podcast| %>
+      <li><%= link_to podcast.title, podcast %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% if @person.sung_songs.any? %>
+  <h2>Songs</h2>
+  <ul>
+    <% @person.sung_songs.each do |song| %>
+      <li><%= link_to song.title, song %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<hr>
+
+
+|
+<%= link_to "All people", people_path %>
+|
+<%= link_to "Home", root_path %>

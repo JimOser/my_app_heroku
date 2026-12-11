@@ -16,7 +16,8 @@ RailsAdmin.config do |config|
       field :title
       field :url
       field :published_on
-      field :status
+      field :status, :enum do
+      end
       field :author_ids, :enum do
         label "Authors"
         multiple true
@@ -28,6 +29,7 @@ RailsAdmin.config do |config|
       field :authors do
         pretty_value { bindings[:object].authors.pluck(:name).join(', ') }
       end
+      field :status
     end
   end
 

@@ -1,7 +1,7 @@
 class Person < ApplicationRecord
   validates :name, presence: true
   has_many :credits, dependent: :destroy
-
+  has_many :roles, -> { distinct }, through: :credits
   # Books authored (role = "author")
   has_many :authored_book_credits,
            -> { where(creditable_type: "Book").joins(:role).where(roles: { name: "author" }) },

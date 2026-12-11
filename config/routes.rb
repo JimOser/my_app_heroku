@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
+  mount RailsAdmin::Engine => '/admin', as: 'rails_admin'
   resources :people
-  resources :books
+  resources :books do
+    resources :credits, only: [:index, :new, :create, :edit, :update, :destroy]
+  end
   resources :songs
   resources :podcasts do
     resources :episodes, only: [:new, :create, :edit, :update, :destroy]

@@ -1,15 +1,10 @@
-one:
-  title: "El Quijote"
-#  paginas: "1200"
-#  descripcion: "La obra maestra de Cervantes sobre un hidalgo que se vuelve loco leyendo libros de caballería."
-#  editorial: "Editorial Planeta"
-#  kindle: true
-#  audible: false
+book_one_author_ada:
+  person: one
+  role: author
+  creditable: one (Book)
 
-two:
-  title: "Cien años de soledad"
-#  paginas: "471"
-#  descripcion: "La saga de la familia Buendía en el pueblo ficticio de Macondo."
-#  editorial: "Editorial Sudamericana"
-#  kindle: true
-#  audible: true
+book_one_author_grace:
+  person: two
+  role: author
+  creditable: one (Book)
+
